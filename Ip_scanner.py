@@ -3,7 +3,7 @@ import sys
 import platform
 from concurrent.futures import ThreadPoolExecutor
 
-# Verifica se o argumento foi passado
+
 if len(sys.argv) != 2:
     print("Uso: python Ip_scanner.py <IP_base>")
     sys.exit(1)
@@ -18,7 +18,7 @@ def ping(ip):
     except subprocess.CalledProcessError:
         return f"{ip} não está ativo"
 
-# Executa em paralelo para mais velocidade
+
 with ThreadPoolExecutor(max_workers=50) as executor:
     for result in executor.map(ping, [f"{userIP}.{i}" for i in range(1, 256)]):
         print(result)
